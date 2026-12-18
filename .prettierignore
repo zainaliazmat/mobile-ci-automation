@@ -1,0 +1,7 @@
+vendor/
+ios/Pods/
+ios/build/
+android/
+node_modules/
+ios/MobileCI/Images.xcassets/
+e2e-results/

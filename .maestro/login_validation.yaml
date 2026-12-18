@@ -1,0 +1,32 @@
+appId: com.mobileci
+name: Login shows each validation error
+tags: [login]
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: login-screen
+- tapOn:
+    id: login-button
+- assertVisible: Email is required
+- tapOn:
+    id: email-input
+- inputText: not-an-email
+- tapOn: 'Sign in' # closes the keyboard
+- tapOn:
+    id: login-button
+- assertVisible: Enter a valid email
+- tapOn:
+    id: email-input
+- eraseText
+- inputText: demo@mobileci.test
+- tapOn:
+    id: password-input
+- inputText: wrongpass
+- tapOn: 'Sign in' # closes the keyboard
+- tapOn:
+    id: login-button
+- assertVisible: Wrong email or password
+- assertNotVisible:
+    id: home-screen
+- takeScreenshot: login-error

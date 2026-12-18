@@ -1,0 +1,37 @@
+appId: com.mobileci
+name: Log in, open an item, go back, log out
+tags: [home]
+env:
+  EMAIL: demo@mobileci.test
+  PASSWORD: demo1234
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: email-input
+- inputText: ${EMAIL}
+- tapOn:
+    id: password-input
+- inputText: ${PASSWORD}
+- tapOn: 'Sign in' # closes the keyboard
+- tapOn:
+    id: login-button
+- assertVisible:
+    id: home-screen
+- assertVisible: Android emulator
+- takeScreenshot: home
+- tapOn:
+    id: item-3
+- assertVisible:
+    id: detail-screen
+- assertVisible: Maestro flows
+- assertVisible: One YAML test suite that runs on both platforms.
+- takeScreenshot: detail
+- tapOn:
+    id: back-button
+- assertVisible:
+    id: home-screen
+- tapOn:
+    id: logout-button
+- assertVisible:
+    id: login-screen

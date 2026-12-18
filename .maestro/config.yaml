@@ -1,0 +1,3 @@
+# Runs every flow in this folder; same flows for Android and iOS.
+flows:
+  - '*.yaml'
