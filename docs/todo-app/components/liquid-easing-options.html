@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose how the water moves</title>
+<meta name="viewport" content="width=device-width">
+</head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Nunito:wght@700;800&amp;family=Roboto:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.try{--t:200ms}
+.try:has(.slow input:checked){--t:2000ms}
+.sw{position:relative;display:block;padding:0 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:background-color 100ms ease-out}
+.sw.more{padding:4px 16px 12px}
+.sw:active{background:var(--press)}
+.sw:has(input:focus-visible){box-shadow:inset 0 0 0 2px var(--on)}
+.card .sw:first-child:has(input:focus-visible){border-radius:19px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.sw .line{min-height:52px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:16px;line-height:22px}
+.sw .detail{display:block;margin:-6px 64px 0 0;font-size:14px;line-height:18px}
+.track{position:relative;flex:none;width:52px;height:32px;border-radius:16px;background:var(--off);transition:background-color var(--t) ease-out}
+.knob{position:absolute;top:4px;height:24px;left:4px;right:24px;border-radius:12px;background:var(--knob)}
+.sw:has(input:checked) .track{background:var(--on)}
+.sw:has(input:checked) .knob{left:24px;right:4px}
+.below{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows var(--t) ease-out,opacity var(--t) ease-out,visibility var(--t)}
+.below>div{overflow:hidden;min-height:0}
+.sw:has(input:checked)+.below{grid-template-rows:1fr;visibility:visible;opacity:1}
+.try:has(.calm input:checked) .phone *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.try *{transition:none!important}}
+
+.track .drop,.seg .drop,.dots .drop{position:absolute;inset:0;pointer-events:none;background:var(--knob)}
+.track:has(.drop) .knob,.seg:has(.drop) .hi,.dots:has(.drop) .bar_{visibility:hidden}
+.seg .drop{display:block;background:var(--soft);z-index:2;color:var(--on);font-size:14px;line-height:18px}
+.seg .drop b{position:absolute;top:8px;height:32px;display:grid;place-items:center}
+.dots .drop{background:var(--on)}
+
+.pick{position:relative;display:inline-flex;align-items:center;height:48px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;font-size:14px;line-height:18px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.pick .c{height:36px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:0 14px;border-radius:18px;border:1px solid var(--off);background:var(--raised);transition:background-color 100ms ease-out,color 100ms ease-out,border-color 100ms ease-out}
+.pick .c svg{display:none}
+.pick:active .c{background:var(--press)}
+.pick:has(input:checked) .c{padding-left:10px;background:var(--soft);border-color:var(--soft);color:var(--on);font-weight:700}
+.pick:has(input:checked):active .c{background:var(--softpress);border-color:var(--softpress)}
+.pick:has(input:checked) .c svg{display:block}
+.pick:has(input:focus-visible) .c{outline:2px solid var(--on);outline-offset:2px}
+.seg{position:relative;display:flex;padding:0 3px;flex:none}
+.seg .edge{position:absolute;left:0;right:0;top:4px;height:38px;border:1px solid var(--off);border-radius:20px}
+.seg .hi{position:absolute;top:8px;height:32px;border-radius:16px;background:var(--soft);left:3px;right:67px}
+.seg:has(.week input:checked) .hi{left:73px;right:3px}
+.seg .pick span{position:relative;height:32px;width:100%;display:grid;place-items:center;border-radius:16px;transition:color 100ms ease-out}
+.seg .pick:has(input:checked) span{color:var(--on);font-weight:700}
+.phone .seg:has(.drop) .pick span{color:inherit}
+.seg .pick:not(:has(input:checked)):active span{background:var(--press)}
+.seg .pick:has(input:focus-visible) span{outline:2px solid var(--on);outline-offset:-1px}
+.phone:has(.week input:checked) .rest,.phone:has(.week input:checked) .mname,.phone:not(:has(.week input:checked)) .wname{display:none}
+
+.try button{font:inherit;color:inherit;background:none;cursor:pointer;height:48px;border-radius:16px;padding:0 16px;border:1px solid var(--off)}
+.try button:focus-visible,.ms:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.try button[aria-pressed=true]{background:var(--soft);border-color:var(--soft);color:var(--on);font-weight:700}
+.try .play{background:var(--on);border-color:var(--on);color:var(--knob);font-weight:700;padding:0 24px}
+.ms{flex:1;min-width:0;height:48px;margin:0;accent-color:var(--on)}
+.opt .seg:has(.drop) .pick span{color:inherit}
+.opt .sw{padding:0}.opt .sw:active{background:none}.opt .sw .line{gap:12px}
+
+a{color:#1D4ED8}a:hover{color:#1D4ED8}
+</style>
+
+<div class="try" style="position:relative;width:892px;height:742px;box-sizing:border-box;overflow:hidden;background:#FFFFFF;color:#0F172A;font-family:'Atkinson Hyperlegible', system-ui, sans-serif;padding:48px;display:flex;flex-direction:column">
+<div style="--on:#1D4ED8;--off:#64748B;--knob:#FFFFFF;--press:#F1F5F9;--raised:#FFFFFF;--soft:#DBEAFE;--softpress:#CCDAEC;display:flex;flex-direction:column;gap:24px"><header style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:26px;line-height:32px">Choose how the water moves</h1><span style="font-size:14px;line-height:18px;color:#475569">Tap one control, or press Play all to compare them.</span></div><button class="play">Play all</button></header><div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:20px;padding:12px 16px;display:flex;align-items:center;gap:12px"><strong style="white-space:nowrap">Time</strong><input class="ms" type="range" min="200" max="2000" step="20" value="600" aria-label="Time in milliseconds"><strong class="now_" role="status" style="width:72px;text-align:right">600 ms</strong><button data-ms="420" aria-pressed="false">420 (now)</button><button data-ms="520" aria-pressed="false">520</button><button data-ms="600" aria-pressed="true">600</button><button data-ms="800" aria-pressed="false">800</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><section class="opt" data-kind="now" data-curve="0.3,0,0.3,1" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;gap:16px"><div><h2 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:18px;line-height:24px">A. Now</h2><span style="font-size:14px;line-height:18px;color:#475569">Quick start, soft landing</span></div><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none"><path d="M4 4V44H60" stroke="#E2E8F0" stroke-width="1.5"/><path d="M4 44C20.8 44.0 20.8 4.0 60 4" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="seg" role="radiogroup" aria-label="View"><span class="edge"></span><span class="hi"></span><label class="pick month" style="width:70px"><input type="radio" name="now" checked><span>Month</span></label><label class="pick week" style="width:64px"><input type="radio" name="now"><span>Week</span></label></div><label class="sw "><input type="checkbox" role="switch"><span class="line"><span>Switch</span><span class="track" aria-hidden="true"><span class="knob"></span></span></span></label></div></section><section class="opt" data-kind="linear" data-curve="0,0,1,1" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;gap:16px"><div><h2 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:18px;line-height:24px">B. Linear</h2><span style="font-size:14px;line-height:18px;color:#475569">The same speed all the way</span></div><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none"><path d="M4 4V44H60" stroke="#E2E8F0" stroke-width="1.5"/><path d="M4 44C4.0 44.0 60.0 4.0 60 4" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="seg" role="radiogroup" aria-label="View"><span class="edge"></span><span class="hi"></span><label class="pick month" style="width:70px"><input type="radio" name="linear" checked><span>Month</span></label><label class="pick week" style="width:64px"><input type="radio" name="linear"><span>Week</span></label></div><label class="sw "><input type="checkbox" role="switch"><span class="line"><span>Switch</span><span class="track" aria-hidden="true"><span class="knob"></span></span></span></label></div></section><section class="opt" data-kind="in" data-curve="0.42,0,1,1" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;gap:16px"><div><h2 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:18px;line-height:24px">C. Ease in</h2><span style="font-size:14px;line-height:18px;color:#475569">Starts slowly, arrives fast</span></div><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none"><path d="M4 4V44H60" stroke="#E2E8F0" stroke-width="1.5"/><path d="M4 44C27.5 44.0 60.0 4.0 60 4" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="seg" role="radiogroup" aria-label="View"><span class="edge"></span><span class="hi"></span><label class="pick month" style="width:70px"><input type="radio" name="in" checked><span>Month</span></label><label class="pick week" style="width:64px"><input type="radio" name="in"><span>Week</span></label></div><label class="sw "><input type="checkbox" role="switch"><span class="line"><span>Switch</span><span class="track" aria-hidden="true"><span class="knob"></span></span></span></label></div></section><section class="opt" data-kind="out" data-curve="0,0,0.58,1" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;gap:16px"><div><h2 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:18px;line-height:24px">D. Ease out</h2><span style="font-size:14px;line-height:18px;color:#475569">Starts fast, arrives slowly</span></div><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none"><path d="M4 4V44H60" stroke="#E2E8F0" stroke-width="1.5"/><path d="M4 44C4.0 44.0 36.5 4.0 60 4" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="seg" role="radiogroup" aria-label="View"><span class="edge"></span><span class="hi"></span><label class="pick month" style="width:70px"><input type="radio" name="out" checked><span>Month</span></label><label class="pick week" style="width:64px"><input type="radio" name="out"><span>Week</span></label></div><label class="sw "><input type="checkbox" role="switch"><span class="line"><span>Switch</span><span class="track" aria-hidden="true"><span class="knob"></span></span></span></label></div></section><section class="opt" data-kind="inout" data-curve="0.42,0,0.58,1" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;gap:16px"><div><h2 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:18px;line-height:24px">E. Ease in out</h2><span style="font-size:14px;line-height:18px;color:#475569">Slow start and slow end</span></div><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none"><path d="M4 4V44H60" stroke="#E2E8F0" stroke-width="1.5"/><path d="M4 44C27.5 44.0 36.5 4.0 60 4" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="seg" role="radiogroup" aria-label="View"><span class="edge"></span><span class="hi"></span><label class="pick month" style="width:70px"><input type="radio" name="inout" checked><span>Month</span></label><label class="pick week" style="width:64px"><input type="radio" name="inout"><span>Week</span></label></div><label class="sw "><input type="checkbox" role="switch"><span class="line"><span>Switch</span><span class="track" aria-hidden="true"><span class="knob"></span></span></span></label></div></section><section class="opt" data-kind="strong" data-curve="0.76,0,0.24,1" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;gap:16px"><div><h2 style="margin:0;font-family:Nunito, system-ui, sans-serif;font-weight:800;font-size:18px;line-height:24px">F. Strong ease in out</h2><span style="font-size:14px;line-height:18px;color:#475569">Waits, moves fast, lands softly</span></div><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" fill="none"><path d="M4 4V44H60" stroke="#E2E8F0" stroke-width="1.5"/><path d="M4 44C46.6 44.0 17.4 4.0 60 4" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;align-items:center;justify-content:space-between"><div class="seg" role="radiogroup" aria-label="View"><span class="edge"></span><span class="hi"></span><label class="pick month" style="width:70px"><input type="radio" name="strong" checked><span>Month</span></label><label class="pick week" style="width:64px"><input type="radio" name="strong"><span>Week</span></label></div><label class="sw "><input type="checkbox" role="switch"><span class="line"><span>Switch</span><span class="track" aria-hidden="true"><span class="knob"></span></span></span></label></div></section></div></div>
+</div>
+
+<script>
+const TUNE={ms:600,c:[.3,0,.3,1]};
+const WATER=(()=>{
+    /* water: a head and the part that stays behind, melted together. moment() says where they are, outline() draws the edge around them. */
+    const bez=p=>{if(p<=0)return 0; if(p>=1)return 1; let lo=0, hi=1, t=.5; for(let i=0;i<20;i++){t=(lo+hi)/2; if(3*(1-t)*(1-t)*t*TUNE.c[0]+3*(1-t)*t*t*TUNE.c[2]+t*t*t<p)lo=t; else hi=t} return 3*(1-t)*(1-t)*t*TUNE.c[1]+3*(1-t)*t*t*TUNE.c[3]+t*t*t};
+    const mix=(a,b,q)=>a+(b-a)*q, soft=(a,b,p)=>{const q=Math.min(1,Math.max(0,(p-a)/(b-a))); return q*q*(3-2*q)};
+    const still=(a,c)=>{const w=(a.x1-a.x0)/2, h=(a.y1-a.y0)/2; return {hx:a.x0+w,hy:a.y0+h,tx:a.x0+w,ty:a.y0+h,w:w,h:h,c:c||12,r:3,n:150}};
+    /* A round mark that moves less than its own width, such as the knob, becomes a smaller drop and uses the whole way from edge to edge, or the thread would not show. */
+    const moment=(s0,z,D,p)=>{const W=Math.min(z.w,z.h), ux=(z.hx-s0.hx)/D, uy=(z.hy-s0.hy)/D, on=soft(0,.2,p), off=soft(.62,.9,p), go=D*bez(p/.68), s={};
+      const lag=go-D*bez((p-.24)/.6);
+      const tight=z.c>=W&&D<2*W, full=1-(tight?.5:.3)*on*(1-soft(.45,.85,p)), box=on*(1-off), wide=mix(p<.4?s0.w:z.w,W,box)*full, high=mix(p<.4?s0.h:z.h,W,box)*full, r=3+W*.72*soft(0,.12,p)*(1-.5*soft(.15,.6,p))*(1-soft(.7,.86,p));
+      const q=(p-.62)/.38, wave=q>0?Math.sin(q*Math.PI*2.5)*(1-q)*(1-q)*.12:0, along=ux*ux-uy*uy, flat=1-Math.abs(along);   /* it lands, spreads and settles */
+      s.hx=s0.hx+ux*go; s.hy=s0.hy+uy*go; s.tx=s.hx-ux*lag; s.ty=s.hy-uy*lag; if(tight){const f=(W-wide)*soft(.1,.34,p), b=Math.max(0,W-r)*soft(0,.12,p)*(1-soft(.36,.72,p)); s.hx+=ux*f; s.hy+=uy*f; s.tx-=ux*b; s.ty-=uy*b} s.w=wide*(1-wave*along-wave*flat*.6); s.h=high*(1+wave*along-wave*flat*.6); s.c=mix(z.c,W,box); s.r=r; s.n=mix(150,75,soft(.25,.35,p));
+      if(s0.wet){const m=soft(0,.22,p); ['tx','ty','w','h','c','r','n'].forEach(k=>{s[k]=mix(s0[k],s[k],m)})}
+      return s};
+    const outline=(s,ux,uy,k_)=>{k_=k_||1; const L=Math.hypot(s.hx-s.tx,s.hy-s.ty); if(L>.5){ux=(s.hx-s.tx)/L; uy=(s.hy-s.ty)/L}
+      /* The water left behind hangs on a thread that gets thinner, and breaks when it is long. */
+      const thread=9*(1-L/s.n), round=(x,y,q,w)=>Math.hypot(x-mix(s.tx,s.hx,q),y-mix(s.ty,s.hy,q))-w;
+      const tail=(x,y)=>{const q=L?Math.min(1,Math.max(0,((x-s.tx)*ux+(y-s.ty)*uy)/L)):0; let b=round(x,y,0,s.r); if(L<1)return b;
+        if(thread>0){const e=round(x,y,q,Math.min(thread,s.r)), k=Math.max(14-Math.abs(b-e),0)/14; b=Math.min(b,e)-k*k*3.5} return b};
+      const K=16, R=Math.max(s.w,s.h)*1.3, c=Math.min(s.c,s.w,s.h), far=(x,y)=>{const ax=Math.abs(x-s.hx)-s.w+c, ay=Math.abs(y-s.hy)-s.h+c, a=Math.hypot(Math.max(ax,0),Math.max(ay,0))+Math.min(Math.max(ax,ay),0)-c, b=tail(x,y), k=Math.max(K-Math.abs(a-b),0)/K; return Math.min(a,b)-k*k*K/4};
+      const us=[]; for(let i=0;i<=30;i++)us.push(L-R*Math.cos(Math.PI*i/30)); for(let i=0;i<=16;i++)us.push(-(s.r+2)*Math.cos(Math.PI*i/16)); for(let i=1;i<=14;i++)us.push(L*i/15); us.sort((a,b)=>a-b);
+      const wet=u=>far(s.tx+ux*u,s.ty+uy*u)<=0, end=(i,o)=>{let a=i, b=o; for(let k=0;k<14;k++){const m=(a+b)/2; if(wet(m))a=m; else b=m} return a}, u0=end(L<1?0:wet(0)?0:L,us[0]), u1=end(L,us[us.length-1]); us.forEach((u,i)=>{us[i]=Math.min(u1,Math.max(u0,u))});   /* nothing sticks out past the drop */
+      const edge=v=>us.map(u=>{const x=s.tx+ux*u, y=s.ty+uy*u; let lo=0, hi=R*1.2; if(far(x,y)>0)hi=0; else for(let i=0;i<13;i++){const m=(lo+hi)/2; if(far(x-uy*m*v,y+ux*m*v)<0)lo=m; else hi=m} return ((x-uy*hi*v)/k_).toFixed(2)+'px '+((y+ux*hi*v)/k_).toFixed(2)+'px'});
+      return 'polygon('+edge(1).concat(edge(-1).reverse()).join(',')+')'};
+    /* end of water */
+    /* Sizes: the water is worked out for a box 44 high. Anything smaller is enlarged to that and drawn back at its own size. */
+    const pour=(host,html,from,to,corner,T)=>{const old=host.querySelector(':scope>.drop'), wet=from.wet?from:old&&old.at(), k=22/Math.min(to.x1-to.x0,to.y1-to.y0)*2, up=a=>still({x0:a.x0*k,x1:a.x1*k,y0:a.y0*k,y1:a.y1*k},corner*k);
+      const z=up(to), s0=wet||up(from), D=Math.hypot(z.hx-s0.hx,z.hy-s0.hy); if(old)old.remove(); if(D<1||!T)return;
+      const N=Math.min(60,Math.round(T/8)), ux=(z.hx-s0.hx)/D, uy=(z.hy-s0.hy)/D, l=document.createElement('div'), f=[]; l.className='drop'; l.setAttribute('aria-hidden','true'); l.innerHTML=html; host.append(l);
+      for(let i=0;i<=N;i++)f.push({clipPath:outline(moment(s0,z,D,i/N),ux,uy,k)});
+      const a=l.animate(f,{duration:T,fill:'forwards'}); l.at=()=>Object.assign(moment(s0,z,D,Math.min(1,(a.currentTime||0)/T)),{wet:1}); a.onfinish=()=>l.remove()};
+    const spot=(e,d)=>{const r=e.getBoundingClientRect(), o=d.getBoundingClientRect(); return {x0:r.left-o.left,y0:r.top-o.top,x1:r.right-o.left,y1:r.bottom-o.top}};
+    const time=e=>{TUNE.c=e.closest('[data-curve]').dataset.curve.split(',').map(Number); const t=e.closest('.try'), on=c=>{const i=t.querySelector(c+' input'); return !!i&&i.checked}; return on('.calm')||matchMedia('(prefers-reduced-motion:reduce)').matches?0:TUNE.ms};
+    /* The knob of a switch comes from the other end of its track. */
+    const knob=row=>{const t=row.querySelector('.track'), b=spot(row.querySelector('.knob'),t), w=t.offsetWidth; pour(t,'',{x0:w-b.x1,x1:w-b.x0,y0:b.y0,y1:b.y1},b,b.y1-b.y0,time(row))};
+    /* shortcut: two names only; with three, pass the name it comes from. */
+    /* The highlight behind two names, with its own copy of them. */
+    const names=(seg,i)=>{const all=[...seg.querySelectorAll('label,button')], hi=spot(seg.querySelector('.hi'),seg), at=all.map(e=>Object.assign(spot(e,seg),{y0:hi.y0,y1:hi.y1}));
+      pour(seg,all.map((e,j)=>'<b style="left:'+at[j].x0+'px;width:'+(at[j].x1-at[j].x0)+'px;font-weight:'+(i==j?700:400)+'">'+e.textContent+'</b>').join(''),at[1-i],hi,16,time(seg))};
+    /* The bar of the page dots. */
+    const dots=(d,was)=>{const p=d.querySelector('.bar_'), b=spot(p,d); pour(d,'',was,b,4,time(d))};
+    if(!window.waterOn){window.waterOn=1; document.addEventListener('change',e=>{const i=e.target; if(!i.closest||!i.closest('.try'))return;
+      if(i.matches('.sw input'))knob(i.closest('.sw')); else if(i.matches('.seg input')){const s=i.closest('.seg'); names(s,[...s.querySelectorAll('input')].indexOf(i))}})}
+    return {still:still,moment:moment,outline:outline,pour:pour,spot:spot,names:names,dots:dots}
+})();
+(()=>{const r=document.querySelector('.try'), s=r.querySelector('.ms'), set=v=>{TUNE.ms=+v; s.value=v; r.querySelector('.now_').textContent=v+' ms'; r.querySelectorAll('[data-ms]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ms==v))};
+s.addEventListener('input',()=>set(s.value)); r.querySelectorAll('[data-ms]').forEach(b=>b.addEventListener('click',()=>{set(b.dataset.ms); play()}));
+const play=()=>{const week=!r.querySelector('[data-curve] .week input').checked; r.querySelectorAll('[data-curve]').forEach(k=>{const i=k.querySelector(week?'.week input':'.month input'), w=k.querySelector('.sw input'); if(!i.checked)i.click(); if(w.checked!=week)w.click()})};
+r.querySelector('.play').addEventListener('click',play)})();
+</script>
+</body>
+</html>
