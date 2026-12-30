@@ -30,13 +30,14 @@ push / pull request
 | Screen             | What the tests check                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------ |
 | Login              | Empty email, invalid email, wrong password errors; demo login works                  |
+| Sign up            | Mismatched passwords and an existing email are rejected; a new account can log in    |
 | Home list → Detail | List shows, tapping an item opens its detail, Back returns, Log out returns to Login |
 
-Demo account (test-only): `demo@mobileci.test` / `demo1234`.
+Demo account (test-only): `demo@mobileci.test` / `demo1234`. Accounts made on Sign up are kept in app memory only and disappear when the app closes (demo, no backend).
 
 ## Tests
 
-- **Unit (Jest):** `__tests__/` — login validation rules and the first screen.
+- **Unit (Jest):** `__tests__/` — login and signup validation rules and the first screen.
 - **UI (Maestro):** `.maestro/*.yaml` — the same flows run on Android and iOS. Elements are found by `testID`.
 
 ## Run it locally

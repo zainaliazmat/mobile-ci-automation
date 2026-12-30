@@ -1,0 +1,63 @@
+appId: com.mobileci
+name: Sign up a new account, then log in with it
+tags: [signup]
+env:
+  NEW_EMAIL: new@mobileci.test
+  NEW_PASSWORD: secret123
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: signup-link
+- assertVisible:
+    id: signup-screen
+# Passwords that do not match are rejected.
+- tapOn:
+    id: signup-email-input
+- inputText: ${NEW_EMAIL}
+- tapOn:
+    id: signup-password-input
+- inputText: ${NEW_PASSWORD}
+- tapOn:
+    id: signup-confirm-input
+- inputText: different1
+- tapOn: 'Create account' # closes the keyboard
+- tapOn:
+    id: signup-button
+- assertVisible: Passwords do not match
+# An email that already has an account is rejected.
+- tapOn:
+    id: signup-email-input
+- eraseText
+- inputText: demo@mobileci.test
+- tapOn:
+    id: signup-confirm-input
+- eraseText
+- inputText: ${NEW_PASSWORD}
+- tapOn: 'Create account'
+- tapOn:
+    id: signup-button
+- assertVisible: An account with this email already exists
+- takeScreenshot: signup-error
+# A new email signs up and lands back on Login with the email filled in.
+- tapOn:
+    id: signup-email-input
+- eraseText
+- inputText: ${NEW_EMAIL}
+- tapOn: 'Create account'
+- tapOn:
+    id: signup-button
+- assertVisible:
+    id: login-screen
+- assertVisible: Account created, please log in
+- assertVisible: ${NEW_EMAIL}
+- takeScreenshot: signup-done
+# The new account can log in.
+- tapOn:
+    id: password-input
+- inputText: ${NEW_PASSWORD}
+- tapOn: 'Sign in'
+- tapOn:
+    id: login-button
+- assertVisible:
+    id: home-screen

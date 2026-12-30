@@ -1,22 +1,31 @@
 import { ComponentRef, useRef, useState } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-} from 'react-native';
-import { validateLogin } from '../auth';
+import { Pressable, ScrollView, Text, TextInput } from 'react-native';
+import { Accounts, validateLogin } from '../auth';
+import { formStyles as styles } from '../formStyles';
 import { colors } from '../theme';
 
-export function LoginScreen({ onLogin }: { onLogin: () => void }) {
-  const [email, setEmail] = useState('');
+type Props = {
+  accounts: Accounts;
+  initialEmail?: string;
+  notice?: string;
+  onLogin: () => void;
+  onSignup: () => void;
+};
+
+export function LoginScreen({
+  accounts,
+  initialEmail = '',
+  notice,
+  onLogin,
+  onSignup,
+}: Props) {
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const passwordRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const submit = () => {
-    const message = validateLogin(email, password);
+    const message = validateLogin(email, password, accounts);
     setError(message);
     if (!message) {
       onLogin();
@@ -33,6 +42,15 @@ export function LoginScreen({ onLogin }: { onLogin: () => void }) {
       <Text style={styles.title} accessibilityRole="header">
         Sign in
       </Text>
+      {notice && !error ? (
+        <Text
+          testID="login-notice"
+          style={styles.notice}
+          accessibilityLiveRegion="polite"
+        >
+          {notice}
+        </Text>
+      ) : null}
       <TextInput
         testID="email-input"
         accessibilityLabel="Email"
@@ -79,34 +97,14 @@ export function LoginScreen({ onLogin }: { onLogin: () => void }) {
       >
         <Text style={styles.buttonText}>Log in</Text>
       </Pressable>
+      <Pressable
+        testID="signup-link"
+        accessibilityRole="link"
+        onPress={onSignup}
+        style={styles.link}
+      >
+        <Text style={styles.linkText}>Create an account</Text>
+      </Pressable>
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: colors.text,
-    marginBottom: 12,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    padding: 14,
-    fontSize: 16,
-    color: colors.text,
-  },
-  error: { color: colors.error, fontSize: 14 },
-  button: {
-    backgroundColor: colors.primary,
-    borderRadius: 10,
-    padding: 16,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  pressed: { opacity: 0.8 },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
-});
